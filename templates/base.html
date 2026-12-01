@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Library Management System{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="d-flex" id="wrapper">
+
+    <aside class="sidebar">
+        <div class="sidebar-heading">
+            <span class="fs-4">📚</span>
+            <span>Library System</span>
+        </div>
+
+        <div class="sidebar-menu">
+            <a href="{{ url_for('dashboard') }}" class="nav-link-custom">Dashboard</a>
+            <a href="{{ url_for('books') }}" class="nav-link-custom">Manage Books</a>
+            <a href="{{ url_for('students') }}" class="nav-link-custom">Manage Students</a>
+            <a href="{{ url_for('issue_books') }}" class="nav-link-custom">Issue Books</a>
+            <a href="{{ url_for('return_books') }}" class="nav-link-custom">Return Books</a>
+            <a href="{{ url_for('reports') }}" class="nav-link-custom">Reports</a>
+        </div>
+
+        <div class="sidebar-footer">
+            Library Management System<br>
+            <small>Admin Panel</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h5 class="mb-0">Library Management System</h5>
+                <small class="text-muted">Administration Panel</small>
+            </div>
+            <div class="admin-label">Administrator</div>
+        </header>
+
+        <section class="page-content">
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
