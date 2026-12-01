@@ -1,0 +1,75 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Library Management System{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2>Dashboard</h2>
+    <p class="text-muted">Welcome to the Library Management System.</p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-title">Total Books</div>
+            <div class="stat-number">1,250</div>
+            <div class="stat-description">Books in library</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-title">Total Students</div>
+            <div class="stat-number">320</div>
+            <div class="stat-description">Registered members</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-title">Books Issued</div>
+            <div class="stat-number">86</div>
+            <div class="stat-description">Currently borrowed</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-title">Overdue Books</div>
+            <div class="stat-number">12</div>
+            <div class="stat-description">Past return date</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4 mt-2">
+
+    <div class="col-lg-8">
+        <div class="content-card">
+            <h5 class="mb-3">Quick Actions</h5>
+
+            <div class="d-flex flex-wrap gap-3">
+                <a href="{{ url_for('books') }}" class="btn btn-primary">Manage Books</a>
+                <a href="{{ url_for('students') }}" class="btn btn-success">Add Students</a>
+                <a href="{{ url_for('issue_books') }}" class="btn btn-warning">Issue a Book</a>
+                <a href="{{ url_for('return_books') }}" class="btn btn-secondary">Return a Book</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="content-card">
+            <h5 class="mb-3">System Information</h5>
+            <p class="mb-2">Project: Library Management System</p>
+            <p class="mb-2">User: Administrator</p>
+            <p class="mb-0">Status: <span class="text-success fw-semibold">Active</span></p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
