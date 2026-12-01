@@ -1,0 +1,222 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reports | Library Management System{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2>Library Reports</h2>
+    <p class="text-muted mb-0">
+        View library statistics and download database reports.
+    </p>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endwith %}
+
+
+<!-- Statistics Cards -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-title">Total Book Copies</div>
+            <div class="stat-number">{{ total_books }}</div>
+            <div class="stat-description">Books owned by library</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-title">Available Books</div>
+            <div class="stat-number text-success">{{ available_books }}</div>
+            <div class="stat-description">Copies available for issue</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-title">Registered Students</div>
+            <div class="stat-number">{{ total_students }}</div>
+            <div class="stat-description">Library members</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-title">Currently Issued</div>
+            <div class="stat-number text-primary">{{ total_issued }}</div>
+            <div class="stat-description">Active issue records</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-title">Returned Books</div>
+            <div class="stat-number text-success">{{ total_returned }}</div>
+            <div class="stat-description">Completed returns</div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="stat-card">
+            <div class="stat-title">Overdue Books</div>
+            <div class="stat-number text-danger">{{ overdue_books }}</div>
+            <div class="stat-description">Past their due date</div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Download Reports -->
+
+<div class="content-card mb-4">
+
+    <h5 class="mb-3">Download Reports</h5>
+
+    <p class="text-muted">
+        Download your library records as CSV files compatible with Microsoft Excel.
+    </p>
+
+    <div class="d-flex flex-wrap gap-3">
+
+        <a href="{{ url_for('export_report', report_type='books') }}"
+           class="btn btn-primary">
+            Download Books Report
+        </a>
+
+        <a href="{{ url_for('export_report', report_type='students') }}"
+           class="btn btn-success">
+            Download Students Report
+        </a>
+
+        <a href="{{ url_for('export_report', report_type='issued') }}"
+           class="btn btn-dark">
+            Download Issue History
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- Category Statistics -->
+
+<div class="content-card mb-4">
+
+    <h5 class="mb-3">Category-wise Book Statistics</h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Category</th>
+                    <th>Different Book Titles</th>
+                    <th>Total Copies</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for category in categories %}
+
+                <tr>
+                    <td>{{ category.category or 'Uncategorized' }}</td>
+                    <td>{{ category.book_titles }}</td>
+                    <td>{{ category.total_quantity }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="3" class="text-center text-muted py-4">
+                        No book records available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- Recent Issue History -->
+
+<div class="content-card">
+
+    <h5 class="mb-3">Recent Issue History</h5>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Book</th>
+                    <th>Student</th>
+                    <th>Roll Number</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for record in recent_issues %}
+
+                <tr>
+                    <td>{{ record.id }}</td>
+                    <td>{{ record.title }}</td>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.roll_number }}</td>
+                    <td>{{ record.issue_date }}</td>
+                    <td>{{ record.due_date }}</td>
+
+                    <td>
+                        {% if record.status == 'Returned' %}
+                            <span class="badge bg-success">Returned</span>
+                        {% elif record.due_date < today_date %}
+                            <span class="badge bg-danger">Overdue</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Issued</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                        No issue history available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
